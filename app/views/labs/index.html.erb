@@ -1,0 +1,31 @@
+<div class="container">
+  <% if flash[:alert] %>
+    <div class="alert alert-danger"><%= flash[:alert] %></div>
+  <% end %>
+
+  <h2>Chat with AI</h2>
+  <form action="<%= chat_labs_path %>" method="post" data-turbo="false">
+    <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+    <div class="form-group">
+      <label for="prompt">Your Message:</label>
+      <input type="text" id="prompt" name="prompt" class="form-control" required>
+    </div>
+    <input type="submit" value="Send" class="btn btn-primary mt-2">
+  </form>
+
+  <% if @response.present? %>
+    <div>
+      <h4>AI Response:</h4>
+      <p><%= @response %></p>
+    </div>
+  <% end %>
+
+  <hr>
+
+  <h2>Text to Speech</h2>
+  <form action="<%= tts_labs_path %>" method="post" data-turbo="false">
+    <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+    <input type="text" name="text" class="form-control" placeholder="Enter text to convert to speech" required>
+    <button type="submit" class="btn btn-primary mt-2">Convert</button>
+  </form>
+</div>
