@@ -43,4 +43,4 @@ end
 
 
 gem "faraday", "~> 2.14"
-gem "dotenv-rails", "~> 3.1"
+gem "dotenv-rails", "~> 3.2"
